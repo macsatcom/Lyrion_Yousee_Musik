@@ -58,12 +58,14 @@ sub add {
 
 sub update {
 	my ($self, $id, $fields) = @_;
+	die "Invalid account: not found\n" unless defined $id;
 	my $list = [ map { { %$_ } } @{ $self->_all } ];
 	my ($acc) = grep { $_->{id} eq $id } @$list or die "Invalid account: not found\n";
 	my %new = %$acc;
 	$new{$_} = $fields->{$_} for grep { exists $fields->{$_} } @FIELDS;
 	if (my $why = _validate(\%new)) { die "Invalid account: $why\n" }
 	my $reset = grep { ($new{$_} // '') ne ($acc->{$_} // '') } qw(service username password);
+	$new{refresh_token} = undef if $reset;
 	%$acc = %new;
 	$self->{prefs}->set(accounts => $list);
 	delete $self->{sessions}{$id} if $reset;
@@ -72,6 +74,7 @@ sub update {
 
 sub remove {
 	my ($self, $id) = @_;
+	die "Invalid account: not found\n" unless defined $id;
 	$self->{prefs}->set(accounts => [ grep { $_->{id} ne $id } @{ $self->_all } ]);
 	delete $self->{sessions}{$id};
 	return 1;
@@ -103,7 +106,8 @@ sub session {
 	(my $file = "$class.pm") =~ s{::}{/}g;
 	require $file;
 
-	my $auth = $class->new(
+	my $auth;
+	$auth = $class->new(
 		http             => $self->{http},
 		service          => $acc->{service},
 		username         => $acc->{username},
@@ -111,6 +115,8 @@ sub session {
 		refresh_token    => $acc->{refresh_token},
 		on_refresh_token => sub {
 			my ($tok) = @_;
+			my $cur = $self->{sessions}{$id};
+			return unless $cur && $cur->{auth} == $auth;
 			my $list = [ map { { %$_ } } @{ $self->_all } ];
 			for my $e (@$list) { $e->{refresh_token} = $tok if $e->{id} eq $id }
 			$self->{prefs}->set(accounts => $list);
