@@ -5,14 +5,14 @@
 		<title lang="DA">YouSee/Telmore Musik til Lyrion</title>
 	</details>
 	<plugins>
-		<plugin name="Music247e" version="0.1.0" minTarget="8.0" maxTarget="*">
+		<plugin name="Music247e" version="@VERSION@" minTarget="8.0" maxTarget="*">
 			<title lang="EN">YouSee/Telmore Musik</title>
 			<title lang="DA">YouSee/Telmore Musik</title>
 			<desc lang="EN">Browse, search and stream YouSee Musik and Telmore Musik on Lyrion Music Server. Unofficial.</desc>
 			<desc lang="DA">Gennemse, søg og afspil YouSee Musik og Telmore Musik på Lyrion Music Server. Uofficielt.</desc>
-			<url>https://github.com/macsatcom/Lyrion_Yousee_Musik/releases/download/plugin-v0.1.0/Music247e-0.1.0.zip</url>
+			<url>@URL@</url>
 			<link>https://github.com/macsatcom/Lyrion_Yousee_Musik</link>
-			<sha>f459401f717226341788fcc5426a0efc9f2e599e</sha>
+			<sha>@SHA1@</sha>
 			<creator>Kasper S Nielsen</creator>
 			<creatorEmail>kasper@smsweb.dk</creatorEmail>
 		</plugin>

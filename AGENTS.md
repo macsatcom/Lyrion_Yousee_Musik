@@ -3,7 +3,8 @@
 ## Commands
 - Tests (no LMS needed): `prove -Ilib -It/lib t`
 - LMS compile check (plain `perl -c` fails: XS mismatch, `main::` constants): `tools/lms-compile-check.sh` runs inside the `lmscommunity/lyrionmusicserver` image; see README for the docker command.
-- Package: `scripts/build.sh <version>` (tests, install.xml version, zip, SHA1, repo.xml). Zip is gitignored; never commit it.
+- Package: `scripts/build.sh <version>` (tests, zip, SHA1, `build/repo.xml` from `repo.xml.in`). Writes only `build/` (gitignored); never modifies tracked files.
+- Release: add `## <version>` to CHANGELOG.md, push tag `plugin-v<version>`; `.github/workflows/release.yml` tests, builds and runs `gh release create`.
 
 ## Layout (lib/Plugins/Music247e)
 - Pure modules (testable without LMS): Accounts, API, Auth, Menus, Parser, PlayReport, Queries, Services, Token, Stream/*.

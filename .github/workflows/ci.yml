@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Perl deps
+        run: sudo apt-get update && sudo apt-get install -y libtest-more-perl zip
+      - name: Tests
+        run: prove -Ilib -It/lib t
+      - name: LMS compile check
+        shell: bash
+        run: |
+          set -o pipefail
+          out=$(docker run --rm -v "$PWD/lib/Plugins/Music247e:/plug/Plugins/Music247e:ro" -v "$PWD/tools:/chk:ro" --entrypoint sh lmscommunity/lyrionmusicserver:stable /chk/lms-compile-check.sh) || true
+          echo "$out"
+          if echo "$out" | grep -q "^FAIL" || ! echo "$out" | grep -q "^OK"; then exit 1; fi
