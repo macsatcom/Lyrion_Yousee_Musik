@@ -1,0 +1,59 @@
+[% PROCESS settings/header.html %]
+
+	[% WRAPPER setting title="PLUGIN_MUSIC247E" desc="" %]
+		<div><em>[% "PLUGIN_MUSIC247E_UNOFFICIAL" | string %]</em></div>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_MUSIC247E_ACCOUNTS" desc="PLUGIN_MUSIC247E_ACCOUNTS_DESC" %]
+	<table class="music247e-accounts" border="0" cellpadding="4">
+		<tr>
+			<th>[% "PLUGIN_MUSIC247E_SERVICE" | string %]</th>
+			<th>[% "PLUGIN_MUSIC247E_USERNAME" | string %]</th>
+			<th>[% "PLUGIN_MUSIC247E_PASSWORD" | string %]</th>
+			<th>[% "PLUGIN_MUSIC247E_QUALITY" | string %]</th>
+			<th>[% "PLUGIN_MUSIC247E_STATUS" | string %]</th>
+			<th>[% "PLUGIN_MUSIC247E_REMOVE" | string %]</th>
+		</tr>
+		[% FOREACH acc IN music247e_accounts %]
+		<tr>
+			<td>
+				<select class="stdedit" name="service_[% acc.id | html %]">
+				[% FOREACH svc IN music247e_services %]
+					<option value="[% svc.id | html %]" [% IF svc.id == acc.service %]selected[% END %]>[% svc.label | html %]</option>
+				[% END %]
+				</select>
+			</td>
+			<td><input type="text" class="stdedit" name="username_[% acc.id | html %]" value="[% acc.username | html %]" size="25" autocomplete="off"></td>
+			<td><input type="password" class="stdedit" name="password_[% acc.id | html %]" value="" size="15" autocomplete="new-password"></td>
+			<td>
+				<select class="stdedit" name="quality_[% acc.id | html %]">
+					<option value="320" [% IF acc.quality == 320 %]selected[% END %]>320 kbps</option>
+					<option value="192" [% IF acc.quality == 192 %]selected[% END %]>192 kbps</option>
+				</select>
+			</td>
+			<td>[% acc.status | html %]</td>
+			<td><input type="checkbox" name="delete_[% acc.id | html %]" value="1"></td>
+		</tr>
+		[% END %]
+		<tr>
+			<td>
+				<select class="stdedit" name="new_service">
+				[% FOREACH svc IN music247e_services %]
+					<option value="[% svc.id | html %]">[% svc.label | html %]</option>
+				[% END %]
+				</select>
+			</td>
+			<td><input type="text" class="stdedit" name="new_username" value="" size="25" autocomplete="off" placeholder="[% "PLUGIN_MUSIC247E_ADD" | string | html %]"></td>
+			<td><input type="password" class="stdedit" name="new_password" value="" size="15" autocomplete="new-password"></td>
+			<td>
+				<select class="stdedit" name="new_quality">
+					<option value="320" selected>320 kbps</option>
+					<option value="192">192 kbps</option>
+				</select>
+			</td>
+			<td colspan="2"></td>
+		</tr>
+	</table>
+	[% END %]
+
+[% PROCESS settings/footer.html %]

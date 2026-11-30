@@ -9,3 +9,123 @@ PLUGIN_MUSIC247E_DESC
 PLUGIN_MUSIC247E_UNOFFICIAL
 	EN	Unofficial — not affiliated with YouSee, Telmore or 24/7 Entertainment
 	DA	Uofficiel — ikke tilknyttet YouSee, Telmore eller 24/7 Entertainment
+
+PLUGIN_MUSIC247E_SEARCH
+	EN	Search
+	DA	Søg
+
+PLUGIN_MUSIC247E_MY_PLAYLISTS
+	EN	My playlists
+	DA	Mine playlister
+
+PLUGIN_MUSIC247E_MY_ALBUMS
+	EN	My albums
+	DA	Mine album
+
+PLUGIN_MUSIC247E_MY_ARTISTS
+	EN	My artists
+	DA	Mine kunstnere
+
+PLUGIN_MUSIC247E_MY_TRACKS
+	EN	My tracks
+	DA	Mine numre
+
+PLUGIN_MUSIC247E_SELECT_ACCOUNT
+	EN	Select account
+	DA	Vælg konto
+
+PLUGIN_MUSIC247E_ACCOUNT_SELECTED
+	EN	Account selected: %s
+	DA	Valgt konto: %s
+
+PLUGIN_MUSIC247E_ADD_ACCOUNT
+	EN	Add an account in settings
+	DA	Tilføj en konto i indstillingerne
+
+PLUGIN_MUSIC247E_NO_ITEMS
+	EN	No items
+	DA	Ingen elementer
+
+PLUGIN_MUSIC247E_PLAY_ALL
+	EN	Play all
+	DA	Afspil alle
+
+PLUGIN_MUSIC247E_TRACKS
+	EN	Tracks
+	DA	Numre
+
+PLUGIN_MUSIC247E_ALBUMS
+	EN	Albums
+	DA	Album
+
+PLUGIN_MUSIC247E_ARTISTS
+	EN	Artists
+	DA	Kunstnere
+
+PLUGIN_MUSIC247E_PLAYLISTS
+	EN	Playlists
+	DA	Playlister
+
+PLUGIN_MUSIC247E_POPULAR_TRACKS
+	EN	Popular tracks
+	DA	Populære numre
+
+PLUGIN_MUSIC247E_ACCOUNTS
+	EN	Accounts
+	DA	Konti
+
+PLUGIN_MUSIC247E_ACCOUNTS_DESC
+	EN	Add your YouSee Musik or Telmore Musik login. Leave the password field empty to keep the stored password. Each account is tested when you save.
+	DA	Tilføj dit YouSee Musik- eller Telmore Musik-login. Lad adgangskodefeltet være tomt for at beholde den gemte adgangskode. Hver konto testes, når du gemmer.
+
+PLUGIN_MUSIC247E_SERVICE
+	EN	Service
+	DA	Tjeneste
+
+PLUGIN_MUSIC247E_SERVICE_YOUSEE
+	EN	YouSee
+	DA	YouSee
+
+PLUGIN_MUSIC247E_SERVICE_TELMORE
+	EN	Telmore (experimental)
+	DA	Telmore (eksperimentel)
+
+PLUGIN_MUSIC247E_USERNAME
+	EN	Username
+	DA	Brugernavn
+
+PLUGIN_MUSIC247E_PASSWORD
+	EN	Password
+	DA	Adgangskode
+
+PLUGIN_MUSIC247E_QUALITY
+	EN	Quality
+	DA	Kvalitet
+
+PLUGIN_MUSIC247E_STATUS
+	EN	Status
+	DA	Status
+
+PLUGIN_MUSIC247E_REMOVE
+	EN	Remove
+	DA	Fjern
+
+PLUGIN_MUSIC247E_ADD
+	EN	Add account
+	DA	Tilføj konto
+
+PLUGIN_MUSIC247E_STATUS_OK
+	EN	OK
+	DA	OK
+
+PLUGIN_MUSIC247E_STATUS_UNTESTED
+	EN	Not tested
+	DA	Ikke testet
+
+PLUGIN_MUSIC247E_STATUS_TIMEOUT
+	EN	Login failed: timeout
+	DA	Login mislykkedes: timeout
+
+PLUGIN_MUSIC247E_PLAYBACK_ERROR
+	EN	Could not play this track
+	DA	Nummeret kunne ikke afspilles
