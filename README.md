@@ -21,6 +21,14 @@ Open **Settings → Plugins**, find *YouSee/Telmore Musik* and click its **Setti
 - With more than one account, each player chooses its account via **Select account** in the plugin menu.
 - **Telmore is experimental.**
 
+## Library integration
+Your saved albums, artists and playlists can be imported into Lyrion's own music library (LMS 8.0+), like Spotty does for Spotify.
+- Turn it on under Settings → Online Music Library ("YouSee/Telmore Musik").
+- In the plugin's settings, each account has an "Include in Lyrion's library" checkbox (on by default).
+- Start a rescan (Settings → Basic Settings → Rescan → Online music library, or a full rescan). Lyrion also checks for library changes regularly and rescans by itself.
+- Albums, artists and playlists appear in Lyrion's normal browse menus; playlists are named "YouSee Musik: …". Saved single tracks are not imported. Tracks that can't be streamed are skipped.
+- Each scan logs in with your password (it never touches the saved login token). Telmore is experimental here too.
+
 ## Troubleshooting
 - Login errors are shown as the account status in the settings page.
 - Enable debug logging for category `plugin.music247e` (Settings → Advanced → Logging). Passwords, tokens and signed URLs are never logged.

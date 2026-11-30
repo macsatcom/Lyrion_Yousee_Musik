@@ -129,3 +129,27 @@ PLUGIN_MUSIC247E_STATUS_TIMEOUT
 PLUGIN_MUSIC247E_PLAYBACK_ERROR
 	EN	Could not play this track
 	DA	Nummeret kunne ikke afspilles
+
+PLUGIN_MUSIC247E_LIBRARY
+	EN	Include in Lyrion's library
+	DA	Medtag i Lyrions bibliotek
+
+PLUGIN_MUSIC247E_LIBRARY_DESC
+	EN	Import this account's saved albums, artists and playlists into Lyrion's music library (enable under Settings → Online Music Library)
+	DA	Importér kontoens gemte album, kunstnere og afspilningslister til Lyrions musikbibliotek (slås til under Indstillinger → Online musikbibliotek)
+
+PLUGIN_MUSIC247E_LIBRARY_PROGRESS
+	EN	YouSee/Telmore Musik library
+	DA	YouSee/Telmore Musik-bibliotek
+
+PLUGIN_MUSIC247E_PROGRESS_READ_ALBUMS
+	EN	Reading albums for %s...
+	DA	Henter album for %s...
+
+PLUGIN_MUSIC247E_PROGRESS_READ_ARTISTS
+	EN	Reading artists for %s...
+	DA	Henter kunstnere for %s...
+
+PLUGIN_MUSIC247E_PROGRESS_READ_PLAYLISTS
+	EN	Reading playlists for %s...
+	DA	Henter afspilningslister for %s...

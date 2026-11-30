@@ -3,6 +3,8 @@
 	<id>Music247e</id>
 	<name>PLUGIN_MUSIC247E</name>
 	<module>Plugins::Music247e::Plugin</module>
+	<importmodule>Plugins::Music247e::Importer</importmodule>
+	<onlineLibrary>true</onlineLibrary>
 	<version>0.1.0</version>
 	<description>PLUGIN_MUSIC247E_DESC</description>
 	<creator>Kasper S Nielsen</creator>

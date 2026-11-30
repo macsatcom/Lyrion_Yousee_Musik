@@ -18,7 +18,13 @@ is $r->{ARTIST}, "S\x{f8}ren Huss"; is $r->{url}, 'music247e://yousee-1/88001253
 is $r->{EXTID}, $r->{url}; is $r->{CONTENT_TYPE}, 'aac';
 is $r->{ALBUM_EXTID}, 'music247e:yousee:album:88001236';
 is $r->{ARTIST_EXTID}, 'music247e:yousee:artist:36937';
-ok !$r->{COMPILATION}, 'not compilation';
+is $r->{COMPILATION}, 0, 'not compilation is 0';
+
+my @tc = map { { %$_, cover => "track-$_->{id}" } } @$trk;
+my $rc = Plugins::Music247e::Library::album_tracks('yousee', 'yousee-1', { %$alb, cover => 'ALBUMCOVER' }, \@tc);
+is_deeply [ map { $_->{COVER} } @$rc ], [ ('ALBUMCOVER') x 11 ], 'album rows share the album cover';
+my $rn = Plugins::Music247e::Library::album_tracks('yousee', 'yousee-1', { %$alb, cover => undef }, \@tc);
+is $rn->[0]{COVER}, "track-$tc[0]{id}", 'fallback to track cover';
 
 my @t2 = map { { %$_ } } @$trk; $t2[2]{availableToStream} = JSON::PP::false;
 my $r2 = Plugins::Music247e::Library::album_tracks('yousee', 'yousee-1', $alb, \@t2);

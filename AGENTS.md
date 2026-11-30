@@ -18,6 +18,14 @@
 - The playback URL expires after ~30 min; Pipeline has a refresh path, ProtocolHandler caches URLs for 25 min.
 - Login is screen-scraping and fragile. Reference: Music Assistant providers `music247e`, `yousee`, `telmore`.
 
+## Library import (Importer.pm)
+- install.xml needs `<importmodule>` and `<onlineLibrary>true</onlineLibrary>`; the enable pref is `plugin.onlinelibrary:enable_PLUGIN_MUSIC247E` (named after `<name>`).
+- `startScan` runs in the separate scanner process: no event loop, so it uses SyncHTTP (LWP, blocking) and an API timer that sleeps. It logs in with the password and its own Auth (`refresh_token` undef, no-op `on_refresh_token`); it must never write prefs.
+- `needsUpdate` runs in the server (called via `Plugin->onlineLibraryNeedsUpdate`) with the normal async sessions; it compares a fingerprint the scanner stored in `Slim::Utils::Cache`.
+- Scan loop and needsUpdate logic are pure in LibraryScan.pm (t/15); Importer only wires LMS calls.
+- Playlists use `music247e-playlist://` (CONTENT_TYPE `ssp`) so `deleteRemovedTracks` (prefix `music247e://`) doesn't delete them; PlaylistHandler is registered so LMS doesn't treat that URL as a file.
+- If any account fails, `deleteRemovedTracks` is skipped so its tracks aren't wiped.
+
 ## Secrets and ignored files
 - `secrets.txt` (gitignored, `user=`/`pass=`) is for local spike scripts only. Never commit or print it.
 - `docs/superpowers/` and `.superpowers/` are gitignored.

@@ -11,6 +11,7 @@
 			<th>[% "PLUGIN_MUSIC247E_USERNAME" | string %]</th>
 			<th>[% "PLUGIN_MUSIC247E_PASSWORD" | string %]</th>
 			<th>[% "PLUGIN_MUSIC247E_QUALITY" | string %]</th>
+			<th>[% "PLUGIN_MUSIC247E_LIBRARY" | string %]</th>
 			<th>[% "PLUGIN_MUSIC247E_STATUS" | string %]</th>
 			<th>[% "PLUGIN_MUSIC247E_REMOVE" | string %]</th>
 		</tr>
@@ -31,6 +32,7 @@
 					<option value="192" [% IF acc.quality == 192 %]selected[% END %]>192 kbps</option>
 				</select>
 			</td>
+			<td><input type="checkbox" name="library_[% acc.id | html %]" value="1" [% IF acc.library %]checked[% END %] title="[% "PLUGIN_MUSIC247E_LIBRARY_DESC" | string | html %]"></td>
 			<td>[% acc.status | html %]</td>
 			<td><input type="checkbox" name="delete_[% acc.id | html %]" value="1"></td>
 		</tr>
@@ -51,7 +53,7 @@
 					<option value="192">192 kbps</option>
 				</select>
 			</td>
-			<td colspan="2"></td>
+			<td colspan="3"></td>
 		</tr>
 	</table>
 	[% END %]

@@ -38,8 +38,8 @@ sub _row {
 	my $artist = _artist_name($track->{artist});
 	my $aa = defined $album_artist ? $album_artist : $artist;
 	my $year = (defined $album->{releaseDate} && $album->{releaseDate} =~ /^(\d{4})/) ? $1 : undef;
-	my $cover = $track->{cover};
-	$cover = $album->{cover} unless defined $cover && length $cover;
+	my $cover = $album->{cover};
+	$cover = $track->{cover} unless defined $cover && length $cover;
 	return {
 		url => $url,
 		EXTID => $url,
@@ -54,7 +54,7 @@ sub _row {
 		YEAR => $year,
 		COVER => $cover,
 		AUDIO => 1,
-		COMPILATION => ($album->{_va} ? 1 : undef),
+		COMPILATION => ($album->{_va} ? 1 : 0),
 		RELEASETYPE => _releasetype($album->{type}),
 		CONTENT_TYPE => 'aac',
 		GENRE => $svc ? $svc->{name} : undef,

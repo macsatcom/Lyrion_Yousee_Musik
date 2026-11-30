@@ -44,6 +44,10 @@ sub handler {
 				delete $STATUS{$id};
 				next;
 			}
+			my $lib = $params->{"library_$id"} ? 1 : 0;
+			if ($lib != ($accounts->library_enabled($id) ? 1 : 0)) {
+				eval { $accounts->update($id, { library => $lib }); 1 } or $STATUS{$id} = $@ =~ s/\n$//r;
+			}
 			my %f;
 			$f{service}  = $params->{"service_$id"} if defined $params->{"service_$id"};
 			$f{username} = _trim($params->{"username_$id"}) if defined $params->{"username_$id"};
@@ -129,6 +133,7 @@ sub _render {
 		service  => $_->{service},
 		username => $_->{username},
 		quality  => $_->{quality},
+		library  => $DEPS{accounts}->library_enabled($_->{id}),
 		status   => $STATUS{ $_->{id} } // string('PLUGIN_MUSIC247E_STATUS_UNTESTED'),
 	} } $DEPS{accounts}->list ];
 	$params->{music247e_services} = [ map { {

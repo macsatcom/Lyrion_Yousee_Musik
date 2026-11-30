@@ -16,8 +16,11 @@ use Plugins::Music247e::Accounts;
 use Plugins::Music247e::HTTP;
 use Plugins::Music247e::Menus;
 use Plugins::Music247e::PlayReport;
+use Plugins::Music247e::PlaylistHandler;
 use Plugins::Music247e::Prefs;
 use Plugins::Music247e::ProtocolHandler;
+
+use constant CAN_IMPORTER => (Slim::Utils::Versions->compareVersions($::VERSION, '8.0.0') >= 0);
 
 my $log = Slim::Utils::Log->addLogCategory({
 	category     => 'plugin.music247e',
@@ -50,6 +53,7 @@ sub initPlugin {
 
 	Plugins::Music247e::ProtocolHandler->init(accounts => $accounts, http => $http, timer => \&timer);
 	Slim::Player::ProtocolHandlers->registerHandler(music247e => 'Plugins::Music247e::ProtocolHandler');
+	Slim::Player::ProtocolHandlers->registerHandler('music247e-playlist' => 'Plugins::Music247e::PlaylistHandler');
 
 	$menus = Plugins::Music247e::Menus->new(
 		accounts  => $accounts,
@@ -69,6 +73,9 @@ sub initPlugin {
 		Plugins::Music247e::Settings->new(accounts => $accounts, timer => \&timer);
 	}
 
+	# tell LMS that the external scanner has an importer for us
+	Slim::Music::Import->addImporter('Plugins::Music247e::Importer', { use => 1 }) if CAN_IMPORTER;
+
 	Slim::Control::Request::subscribe(\&_onEvent, [['playlist'], ['newsong', 'stop', 'clear']]);
 	Slim::Control::Request::subscribe(\&_onEvent, [['stop', 'pause', 'play']]);
 
@@ -82,6 +89,21 @@ sub initPlugin {
 }
 
 sub getDisplayName { 'PLUGIN_MUSIC247E' }
+
+sub accounts { $accounts }
+
+sub onlineLibraryNeedsUpdate {
+	my ($class, $cb) = @_;
+	return $cb->(0) unless CAN_IMPORTER;
+	require Plugins::Music247e::Importer;
+	return Plugins::Music247e::Importer->needsUpdate($cb);
+}
+
+sub getLibraryStats { if (CAN_IMPORTER) {
+	require Plugins::Music247e::Importer;
+	my $totals = Plugins::Music247e::Importer->getLibraryStats();
+	return wantarray ? ('PLUGIN_MUSIC247E', $totals) : $totals;
+} }
 
 sub playerMenu { }
 
