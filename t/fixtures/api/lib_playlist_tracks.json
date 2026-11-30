@@ -1,0 +1,275 @@
+{
+   "playlists" : {
+      "playlist" : {
+         "id" : "46443611",
+         "tracks" : {
+            "items" : [
+               {
+                  "album" : {
+                     "cover" : "https://aartwork.cdn.247e.com/1458/covers/179019192/512x512",
+                     "id" : "179019192",
+                     "releaseDate" : "2016-01-01",
+                     "title" : "Razorblade Suitcase - In Addition",
+                     "type" : "REGULAR"
+                  },
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/8952/512x512",
+                     "id" : "8952",
+                     "title" : "Bush"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/179019199/512x512",
+                  "duration" : 291,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Rock",
+                  "id" : "179019199",
+                  "isrc" : "QM7YK1400029",
+                  "label" : "℗ 2014 Craft Recordings, Distributed by Concord.",
+                  "share" : "https://musik.yousee.dk/sang/179019199",
+                  "title" : "Swallowed - Remastered"
+               },
+               {
+                  "album" : {
+                     "cover" : "https://aartwork.cdn.247e.com/1458/covers/125593976/512x512",
+                     "id" : "125593976",
+                     "releaseDate" : "2013-09-24",
+                     "title" : "In Utero",
+                     "type" : "REGULAR"
+                  },
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/24024/512x512",
+                     "id" : "24024",
+                     "title" : "Nirvana"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/125593984/512x512",
+                  "duration" : 149,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Rock",
+                  "id" : "125593984",
+                  "isrc" : "USGF19960706",
+                  "label" : "℗ 1993 UMG Recordings, Inc.",
+                  "share" : "https://musik.yousee.dk/sang/125593984",
+                  "title" : "Dumb"
+               },
+               {
+                  "album" : {
+                     "cover" : "https://aartwork.cdn.247e.com/1458/covers/104869046/512x512",
+                     "id" : "104869046",
+                     "releaseDate" : "1991-01-01",
+                     "title" : "Ten",
+                     "type" : "REGULAR"
+                  },
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/42267/512x512",
+                     "id" : "42267",
+                     "title" : "Pearl Jam"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/104868760/512x512",
+                  "duration" : 294,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Alternative Rock",
+                  "id" : "104868760",
+                  "isrc" : "USSM19100673",
+                  "label" : "(P) 1991 Epic Records, a division of Sony Music Entertainment",
+                  "share" : "https://musik.yousee.dk/sang/104868760",
+                  "title" : "Even Flow"
+               },
+               {
+                  "album" : {
+                     "cover" : "https://aartwork.cdn.247e.com/1458/covers/206931246/512x512",
+                     "id" : "206931246",
+                     "releaseDate" : "1995-10-23",
+                     "title" : "Mellon Collie And The Infinite Sadness - Deluxe Edition",
+                     "type" : "REGULAR"
+                  },
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/95377/512x512",
+                     "id" : "95377",
+                     "title" : "The Smashing Pumpkins"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/206931265/512x512",
+                  "duration" : 266,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Alternative Rock",
+                  "id" : "206931265",
+                  "isrc" : "USVI21200910",
+                  "label" : "℗ 2012 Virgin Records America Inc.",
+                  "share" : "https://musik.yousee.dk/sang/206931265",
+                  "title" : "1979 - Remastered 2012"
+               },
+               {
+                  "album" : {
+                     "cover" : "https://aartwork.cdn.247e.com/1458/covers/206632779/512x512",
+                     "id" : "206632779",
+                     "releaseDate" : "1997-09-25",
+                     "title" : "Marcy Playground",
+                     "type" : "REGULAR"
+                  },
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/5808/512x512",
+                     "id" : "5808",
+                     "title" : "Marcy Playground"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/206632781/512x512",
+                  "duration" : 172,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Alternative Rock",
+                  "id" : "206632781",
+                  "isrc" : "USEM39600079",
+                  "label" : "℗ 1997 Capitol Records, LLC",
+                  "share" : "https://musik.yousee.dk/sang/206632781",
+                  "title" : "Sex & Candy"
+               },
+               {
+                  "album" : {
+                     "cover" : "https://aartwork.cdn.247e.com/1458/covers/955401/512x512",
+                     "id" : "955401",
+                     "releaseDate" : "1994-01-01",
+                     "title" : "Throwing Copper",
+                     "type" : "REGULAR"
+                  },
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/40908/512x512",
+                     "id" : "40908",
+                     "title" : "Live"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/955375/512x512",
+                  "duration" : 231,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Rock",
+                  "id" : "955375",
+                  "isrc" : "USRR29442178",
+                  "label" : "℗ 1994 UMG Recordings, Inc.",
+                  "share" : "https://musik.yousee.dk/sang/955375",
+                  "title" : "I Alone"
+               },
+               {
+                  "album" : {
+                     "cover" : "https://aartwork.cdn.247e.com/1458/covers/165423120/512x512",
+                     "id" : "165423120",
+                     "releaseDate" : "1993-02-22",
+                     "title" : "Pablo Honey",
+                     "type" : "REGULAR"
+                  },
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/3679/512x512",
+                     "id" : "3679",
+                     "title" : "Radiohead"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/165423129/512x512",
+                  "duration" : 238,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Alternative Rock",
+                  "id" : "165423129",
+                  "isrc" : "GBAYE9200070",
+                  "label" : "XL Recordings Ltd",
+                  "share" : "https://musik.yousee.dk/sang/165423129",
+                  "title" : "Creep"
+               },
+               {
+                  "album" : {
+                     "cover" : "https://aartwork.cdn.247e.com/1458/covers/157417247/512x512",
+                     "id" : "157417247",
+                     "releaseDate" : "2004-05-03",
+                     "title" : "Wave of Mutilation: Best of Pixies",
+                     "type" : "REGULAR"
+                  },
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/23556/512x512",
+                     "id" : "23556",
+                     "title" : "Pixies"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/157417253/512x512",
+                  "duration" : 229,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Alternative Rock",
+                  "id" : "157417253",
+                  "isrc" : "GBAFL9700100",
+                  "label" : "4AD Ltd",
+                  "share" : "https://musik.yousee.dk/sang/157417253",
+                  "title" : "Where Is My Mind?"
+               },
+               {
+                  "album" : {
+                     "cover" : "https://aartwork.cdn.247e.com/1458/covers/362740621/512x512",
+                     "id" : "362740621",
+                     "releaseDate" : "2020-04-22",
+                     "title" : "Sister - 2020",
+                     "type" : "SINGLE"
+                  },
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/92688/512x512",
+                     "id" : "92688",
+                     "title" : "The Nixons"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/362740622/512x512",
+                  "duration" : 270,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Alternative Rock",
+                  "id" : "362740622",
+                  "isrc" : "USA2P2017685",
+                  "label" : "2020 The Nixons",
+                  "share" : "https://musik.yousee.dk/sang/362740622",
+                  "title" : "Sister - 2020"
+               },
+               {
+                  "album" : {
+                     "cover" : "https://aartwork.cdn.247e.com/1458/covers/179018963/512x512",
+                     "id" : "179018963",
+                     "releaseDate" : "2014-01-01",
+                     "title" : "Sixteen Stone - Remastered",
+                     "type" : "REGULAR"
+                  },
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/8952/512x512",
+                     "id" : "8952",
+                     "title" : "Bush"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/179018988/512x512",
+                  "duration" : 266,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Rock",
+                  "id" : "179018988",
+                  "isrc" : "QM7YK1400024",
+                  "label" : "℗ 2014 Round Hill Records - Zuma Rock Records",
+                  "share" : "https://musik.yousee.dk/sang/179018988",
+                  "title" : "Glycerine - Remastered"
+               }
+            ],
+            "pageInfo" : {
+               "endCursor" : "aG5lPVRydWUmaHBlPVRydWUmbmVwPWh0dHAlM2ElMmYlMmZ1c2VyLmFwaS4yNDdlLmNvbSUyZnBvcnRhbHMlMmYxNDU4JTJmcGxheWxpc3RzJTJmNDY0NDM2MTElMmZlbnRyaWVzJTNmcGFnZUluZGV4JTNkMCZuZWk9MTAmdGM9NTY=",
+               "hasNextPage" : true
+            }
+         }
+      }
+   }
+}

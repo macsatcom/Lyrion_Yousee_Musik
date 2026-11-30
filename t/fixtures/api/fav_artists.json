@@ -1,0 +1,21 @@
+{
+   "me" : {
+      "favorites" : {
+         "artists" : {
+            "items" : [
+               {
+                  "cover" : "https://aartwork.cdn.247e.com/artists/1458/16942410/512x512",
+                  "id" : "16942410",
+                  "share" : "https://musik.yousee.dk/kunstner/16942410",
+                  "title" : "Tool"
+               }
+            ],
+            "pageInfo" : {
+               "endCursor" : "aG5lPUZhbHNlJmhwZT1GYWxzZSZ0Yz0x",
+               "hasNextPage" : false
+            },
+            "totalCount" : 1
+         }
+      }
+   }
+}

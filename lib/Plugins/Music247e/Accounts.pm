@@ -39,6 +39,12 @@ sub _validate {
 	return undef;
 }
 
+sub library_enabled {
+	my ($self, $id) = @_;
+	my $a = $self->get($id) or return 0;
+	return defined $a->{library} ? ($a->{library} ? 1 : 0) : 1;
+}
+
 sub add {
 	my ($self, $in) = @_;
 	my %a = map { $_ => $in->{$_} } @FIELDS;
@@ -52,6 +58,7 @@ sub add {
 		$max = $n if $n && $n > $max;
 	}
 	$a{id} = "$a{service}-" . ($max + 1);
+	$a{library} = 1;
 	$self->{prefs}->set(accounts => [ @{ $self->_all }, \%a ]);
 	return $a{id};
 }
@@ -63,6 +70,7 @@ sub update {
 	my ($acc) = grep { $_->{id} eq $id } @$list or die "Invalid account: not found\n";
 	my %new = %$acc;
 	$new{$_} = $fields->{$_} for grep { exists $fields->{$_} } @FIELDS;
+	$new{library} = $fields->{library} ? 1 : 0 if exists $fields->{library};
 	if (my $why = _validate(\%new)) { die "Invalid account: $why\n" }
 	my $reset = grep { ($new{$_} // '') ne ($acc->{$_} // '') } qw(service username password);
 	$new{refresh_token} = undef if $reset;

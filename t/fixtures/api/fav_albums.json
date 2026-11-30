@@ -1,0 +1,14 @@
+{
+   "me" : {
+      "favorites" : {
+         "albums" : {
+            "items" : [],
+            "pageInfo" : {
+               "endCursor" : null,
+               "hasNextPage" : false
+            },
+            "totalCount" : 0
+         }
+      }
+   }
+}

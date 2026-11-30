@@ -382,6 +382,52 @@ query getPlaylist($id: ID!, $imageSize: Int = 512, $first: Int = 50, $after: Str
 }
 GQL
 
+use constant LIB_PLAYLIST_TRACKS => <<'GQL';
+query getPlaylist($id: ID!, $imageSize: Int = 512, $first: Int = 50, $after: String) {
+    playlists {
+        playlist(id: $id) {
+            id
+            tracks(first: $first, after: $after) {
+                items {
+                    id
+                    title
+                    availableToStream
+                    cover(size: $imageSize)
+                    isrc
+                    duration
+                    label
+                    album {
+                        id
+                        title
+                        cover(size: $imageSize)
+                        releaseDate
+                        type
+                    }
+                    artist {
+                        id
+                        title
+                        cover(size: $imageSize)
+                    }
+                    featuredArtists {
+                        items {
+                        id
+                        title
+                        cover(size: $imageSize)
+                        }
+                    }
+                    share
+                    genre
+                }
+                pageInfo {
+                    hasNextPage
+                    endCursor
+                }
+            }
+        }
+    }
+}
+GQL
+
 use constant FAV_ARTISTS => <<'GQL';
 query favoriteArtists($first: Int!, $after: String, $imageSize: Int = 512) {
     me {

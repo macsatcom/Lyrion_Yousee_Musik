@@ -1,0 +1,23 @@
+{
+   "me" : {
+      "playlists" : {
+         "combinedPlaylists" : {
+            "items" : [
+               {
+                  "cover" : "https://aartwork.cdn.247e.com/playlists/1458/46443611/512x512?timestamp=1783623389",
+                  "description" : "",
+                  "id" : "46443611",
+                  "isOwned" : false,
+                  "share" : "https://musik.yousee.dk/playliste/46443611",
+                  "title" : "Grunge / 90er rock"
+               }
+            ],
+            "pageInfo" : {
+               "endCursor" : "aG5lPUZhbHNlJmhwZT1GYWxzZSZ0Yz0x",
+               "hasNextPage" : false
+            },
+            "totalCount" : 1
+         }
+      }
+   }
+}
