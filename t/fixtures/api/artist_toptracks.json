@@ -1,0 +1,109 @@
+{
+   "catalog" : {
+      "artist" : {
+         "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+         "id" : "36937",
+         "share" : "https://musik.yousee.dk/kunstner/36937",
+         "title" : "Søren Huss",
+         "tracks" : {
+            "items" : [
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/341155319/512x512",
+                  "duration" : 218,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Julemusik",
+                  "id" : "341155319",
+                  "isrc" : "DKUM71800770",
+                  "label" : "℗ 2018 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/341155319",
+                  "title" : "Julen Er En Indre Fortælling"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001251/512x512",
+                  "duration" : 259,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001251",
+                  "isrc" : "DKUM71000942",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001251",
+                  "title" : "Et Hav Af Udstrakte Hænder"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/315021788/512x512",
+                  "duration" : 275,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Rock",
+                  "id" : "315021788",
+                  "isrc" : "DKUM72400050",
+                  "label" : "℗ 2024 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/315021788",
+                  "title" : "Langt Ude, Langt Oppe, Langt Nede og Langt, Langt væk"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001260/512x512",
+                  "duration" : 215,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001260",
+                  "isrc" : "DKUM71000941",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001260",
+                  "title" : "Du Er"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/184586636/512x512",
+                  "duration" : 177,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Rock",
+                  "id" : "184586636",
+                  "isrc" : "DKUM71700442",
+                  "label" : "℗ 2017 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/184586636",
+                  "title" : "Undertiden"
+               }
+            ]
+         }
+      }
+   }
+}

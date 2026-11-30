@@ -1,0 +1,25 @@
+{
+   "catalog" : {
+      "album" : {
+         "artist" : {
+            "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+            "id" : "36937",
+            "title" : "Søren Huss"
+         },
+         "available" : true,
+         "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001236/512x512",
+         "featuredArtists" : {
+            "items" : []
+         },
+         "genre" : "Pop",
+         "id" : "88001236",
+         "label" : "℗ 2010 Universal Music (Denmark) A/S",
+         "releaseDate" : "2010-10-18",
+         "share" : "https://musik.yousee.dk/album/88001236",
+         "title" : "Troen Og Ingen",
+         "tracksCount" : 11,
+         "type" : "REGULAR",
+         "upc" : "00602527509297"
+      }
+   }
+}

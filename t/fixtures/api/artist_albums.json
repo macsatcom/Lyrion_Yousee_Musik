@@ -1,0 +1,122 @@
+{
+   "catalog" : {
+      "artist" : {
+         "albums" : {
+            "items" : [
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "available" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/361170736/512x512",
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Soundtrack",
+                  "id" : "361170736",
+                  "label" : "(P) 2025 Goodwill Film & Søren Huss",
+                  "releaseDate" : "2025-05-27",
+                  "share" : "https://musik.yousee.dk/album/361170736",
+                  "title" : "Sønnike (Official Movie Soundtrack) (Deluxe)",
+                  "type" : "REGULAR",
+                  "upc" : "199350507229"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "available" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/315021781/512x512",
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "315021781",
+                  "label" : "℗ 2024 Universal Music (Denmark) A/S",
+                  "releaseDate" : "2024-04-05",
+                  "share" : "https://musik.yousee.dk/album/315021781",
+                  "title" : "Vi Fik Mere, End Vi Kom For",
+                  "type" : "REGULAR",
+                  "upc" : "00602465265019"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "available" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/231846704/512x512",
+                  "featuredArtists" : {
+                     "items" : [
+                        {
+                           "cover" : "https://aartwork.cdn.247e.com/artists/1458/24650399/512x512",
+                           "id" : "24650399",
+                           "title" : "Copenhagen Phil"
+                        }
+                     ]
+                  },
+                  "genre" : "Rock",
+                  "id" : "231846704",
+                  "label" : "℗ 2020 Universal Music (Denmark) A/S",
+                  "releaseDate" : "2020-10-30",
+                  "share" : "https://musik.yousee.dk/album/231846704",
+                  "title" : "En Helt Almindelig Koncert - Med Copenhagen Phil - Live",
+                  "type" : "REGULAR",
+                  "upc" : "00602435366791"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/43584888/512x512",
+                     "id" : "43584888",
+                     "title" : "Lars H.U.G. med Stine Bramsen, Ida Corr, Søren Huss, Jokeren, Kwamie Liv"
+                  },
+                  "available" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/230348639/512x512",
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "230348639",
+                  "label" : "(P) 2020 Sony Music Entertainment Denmark A/S",
+                  "releaseDate" : "2020-10-11",
+                  "share" : "https://musik.yousee.dk/album/230348639",
+                  "title" : "Altid Lys",
+                  "type" : "SINGLE",
+                  "upc" : "886448748243"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/43584884/512x512",
+                     "id" : "43584884",
+                     "title" : "Stine Bramsen med Søren Huss"
+                  },
+                  "available" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/230348626/512x512",
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "230348626",
+                  "label" : "(P) 2020 Sony Music Entertainment Denmark A/S",
+                  "releaseDate" : "2020-10-11",
+                  "share" : "https://musik.yousee.dk/album/230348626",
+                  "title" : "Backwards",
+                  "type" : "SINGLE",
+                  "upc" : "886448748199"
+               }
+            ],
+            "pageInfo" : {
+               "endCursor" : "aG5lPVRydWUmaHBlPVRydWUmbmVwPWh0dHAlM2ElMmYlMmZjYXRhbG9nLmFwaS4yNDdlLmNvbSUyZjE0NTglMmZhcnRpc3RzJTJmMzY5MzclMmZhbGJ1bXMlM2ZmaWx0ZXIlM2RhcHBlYXJzSW4lM2FmYWxzZSUyNnNvcnRpbmclM2RuZXdlc3QlMjZwYWdlSW5kZXglM2QwJm5laT01JnRjPTE3",
+               "hasNextPage" : true
+            },
+            "totalCount" : 17
+         },
+         "id" : "36937"
+      }
+   }
+}

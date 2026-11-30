@@ -1,0 +1,110 @@
+{
+   "playlists" : {
+      "playlist" : {
+         "id" : "34367376",
+         "tracks" : {
+            "items" : [
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/2007359/512x512",
+                     "id" : "2007359",
+                     "title" : "Kim Larsen"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/128299497/512x512",
+                  "duration" : 262,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "128299497",
+                  "isrc" : "DKABA1104126",
+                  "label" : "℗ 1983 Digital Remaster (P) 1983, 2011 The copyright in this sound recording is owned by EMI Music Denmark A/S",
+                  "share" : "https://musik.yousee.dk/sang/128299497",
+                  "title" : "Midt om natten"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/11743/512x512",
+                     "id" : "11743",
+                     "title" : "TV-2"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/126994016/512x512",
+                  "duration" : 220,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "126994016",
+                  "isrc" : "DKABA0510257",
+                  "label" : "℗ 2005 The copyright in this sound recording is owned by EMI Music Denmark A/S",
+                  "share" : "https://musik.yousee.dk/sang/126994016",
+                  "title" : "De Første Kærester På Månen"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/11699/512x512",
+                     "id" : "11699",
+                     "title" : "Sanne Salomonsen"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/125614128/512x512",
+                  "duration" : 266,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "125614128",
+                  "isrc" : "DKAKA0000102",
+                  "label" : "1989 Digital Remaster (P) 1989, 2000 The copyright in this sound recording is owned by Virgin Records Denmark APS",
+                  "share" : "https://musik.yousee.dk/sang/125614128",
+                  "title" : "Kærligheden Kalder"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/952138/512x512",
+                     "id" : "952138",
+                     "title" : "Nik & Jay"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/125571972/512x512",
+                  "duration" : 267,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "125571972",
+                  "isrc" : "DKABA0400905",
+                  "label" : "℗ 2004 Parlophone Music Denmark - a Warner Music Group Company",
+                  "share" : "https://musik.yousee.dk/sang/125571972",
+                  "title" : "En Dag Tilbage"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/14301/512x512",
+                     "id" : "14301",
+                     "title" : "Saybia"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/125567202/512x512",
+                  "duration" : 257,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Rock",
+                  "id" : "125567202",
+                  "isrc" : "DKABA0110303",
+                  "label" : "℗ 2002 Parlophone Music Denmark AS",
+                  "share" : "https://musik.yousee.dk/sang/125567202",
+                  "title" : "The Second You Sleep"
+               }
+            ],
+            "pageInfo" : {
+               "endCursor" : "aG5lPVRydWUmaHBlPVRydWUmbmVwPWh0dHAlM2ElMmYlMmZ1c2VyLmFwaS4yNDdlLmNvbSUyZnBvcnRhbHMlMmYxNDU4JTJmcGxheWxpc3RzJTJmMzQzNjczNzYlMmZlbnRyaWVzJTNmcGFnZUluZGV4JTNkMCZuZWk9NSZ0Yz0xNDY=",
+               "hasNextPage" : true
+            }
+         }
+      }
+   }
+}

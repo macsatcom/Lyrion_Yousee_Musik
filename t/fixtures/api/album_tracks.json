@@ -1,0 +1,224 @@
+{
+   "catalog" : {
+      "album" : {
+         "id" : "88001236",
+         "tracks" : {
+            "items" : [
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001253/512x512",
+                  "duration" : 239,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001253",
+                  "isrc" : "DKUM71000939",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001253",
+                  "title" : "Som Mejslet I Massiv Granit"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001266/512x512",
+                  "duration" : 249,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001266",
+                  "isrc" : "DKUM71000949",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001266",
+                  "title" : "Velkommen Hjem"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001260/512x512",
+                  "duration" : 215,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001260",
+                  "isrc" : "DKUM71000941",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001260",
+                  "title" : "Du Er"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001268/512x512",
+                  "duration" : 224,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001268",
+                  "isrc" : "DKUM71000943",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001268",
+                  "title" : "Fra Tanke Til..."
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001244/512x512",
+                  "duration" : 230,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001244",
+                  "isrc" : "DKUM71000940",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001244",
+                  "title" : "... Hvorfor?"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001256/512x512",
+                  "duration" : 263,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001256",
+                  "isrc" : "DKUM71000946",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001256",
+                  "title" : "Svigt"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001273/512x512",
+                  "duration" : 237,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001273",
+                  "isrc" : "DKUM71000945",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001273",
+                  "title" : "Jeg Finder Vej"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001272/512x512",
+                  "duration" : 225,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001272",
+                  "isrc" : "DKUM71000944",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001272",
+                  "title" : "Intet Er, Intet Bliver"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001251/512x512",
+                  "duration" : 259,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001251",
+                  "isrc" : "DKUM71000942",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001251",
+                  "title" : "Et Hav Af Udstrakte Hænder"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001259/512x512",
+                  "duration" : 213,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001259",
+                  "isrc" : "DKUM71000948",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001259",
+                  "title" : "Troen Og Ingen"
+               },
+               {
+                  "artist" : {
+                     "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+                     "id" : "36937",
+                     "title" : "Søren Huss"
+                  },
+                  "availableToStream" : true,
+                  "cover" : "https://aartwork.cdn.247e.com/1458/covers/88001262/512x512",
+                  "duration" : 294,
+                  "featuredArtists" : {
+                     "items" : []
+                  },
+                  "genre" : "Pop",
+                  "id" : "88001262",
+                  "isrc" : "DKUM71000947",
+                  "label" : "℗ 2010 Universal Music (Denmark) A/S",
+                  "share" : "https://musik.yousee.dk/sang/88001262",
+                  "title" : "Tak For Dansen"
+               }
+            ],
+            "pageInfo" : {
+               "endCursor" : "YXJyYXk6MTA=",
+               "hasNextPage" : false
+            }
+         }
+      }
+   }
+}

@@ -1,0 +1,47 @@
+{
+   "catalog" : {
+      "track" : {
+         "album" : {
+            "artist" : {
+               "cover" : "https://aartwork.cdn.247e.com/artists/1458/1776/512x512",
+               "id" : "1776",
+               "title" : "Various Artists"
+            },
+            "available" : true,
+            "cover" : "https://aartwork.cdn.247e.com/1458/covers/341155237/512x512",
+            "featuredArtists" : {
+               "items" : []
+            },
+            "genre" : "Julemusik",
+            "id" : "341155237",
+            "label" : "This Compilation ℗ 2024 Universal Music (Denmark) A/S",
+            "releaseDate" : "2024-10-04",
+            "share" : "https://musik.yousee.dk/album/341155237",
+            "title" : "Julemusik 2024",
+            "type" : "COMPILATION",
+            "upc" : "00602475333623"
+         },
+         "artist" : {
+            "cover" : "https://aartwork.cdn.247e.com/artists/1458/36937/512x512",
+            "id" : "36937",
+            "title" : "Søren Huss"
+         },
+         "availableToStream" : true,
+         "cover" : "https://aartwork.cdn.247e.com/1458/covers/341155319/512x512",
+         "duration" : 218,
+         "featuredArtists" : {
+            "items" : []
+         },
+         "genre" : "Julemusik",
+         "id" : "341155319",
+         "isrc" : "DKUM71800770",
+         "label" : "℗ 2018 Universal Music (Denmark) A/S",
+         "lyrics" : {
+            "id" : "LyricFind:002-19120069"
+         },
+         "releaseDate" : "2018-01-01",
+         "share" : "https://musik.yousee.dk/sang/341155319",
+         "title" : "Julen Er En Indre Fortælling"
+      }
+   }
+}
