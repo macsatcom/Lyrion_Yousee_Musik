@@ -9,6 +9,7 @@
 - Pure modules (testable without LMS): Accounts, API, Auth, Menus, Parser, PlayReport, Queries, Services, Token, Stream/*.
 - LMS-bound (only loadable in LMS): Plugin, Settings, ProtocolHandler, HTTP, Prefs. Dependencies are injected into pure modules.
 - install.xml must use the `<extension>` manifest format (the repo.xml format is ignored by LMS).
+- `initPlugin` must pass `is_app => 1` (like Spotty) or the plugin never appears in "My Apps"; a CLI query of the plugin's own tag still works, so test with `["apps",0,100]`.
 
 ## Playback architecture
 - 247e streams are HLS with AES-128 + MPEG-TS. Decrypted in pure Perl (Stream/AES.pm): LMS ships no AES module, PlayHLS lacks AES, static johnvansickle ffmpeg segfaults on DNS.

@@ -75,7 +75,8 @@ sub initPlugin {
 	$class->SUPER::initPlugin(
 		feed   => sub { my ($client, $cb, $args) = @_; $menus->top($client, $cb) },
 		tag    => 'music247e',
-		menu   => 'musicservices',
+		menu   => 'radios',
+		is_app => 1,
 		weight => 50,
 	);
 }
