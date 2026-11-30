@@ -14,6 +14,7 @@ trap 'rm -rf "$STAGE"' EXIT
 cp -r lib/Plugins/Music247e "$STAGE/Music247e"
 find "$STAGE" -name '.*' -not -path "$STAGE" -exec rm -rf {} + 2>/dev/null || true
 sed -i "s#<version>[^<]*</version>#<version>$V</version>#" "$STAGE/Music247e/install.xml"
+grep -q "<version>$V</version>" "$STAGE/Music247e/install.xml" || { echo "staged install.xml version mismatch" >&2; exit 1; }
 (cd "$STAGE" && zip -qr -X "$ROOT/$ZIP" Music247e)
 SHA=$(sha1sum "$ZIP" | cut -d' ' -f1)
 URL="https://github.com/macsatcom/Lyrion_Yousee_Musik/releases/download/plugin-v$V/Music247e-$V.zip"
