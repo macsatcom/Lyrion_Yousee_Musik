@@ -52,18 +52,24 @@ sub get_token {
 		$_->[$idx] && $_->[$idx]->(@args) for @$w;
 	};
 
-	$self->_fetch_token(
-		sub {
-			my ($access) = @_;
-			my $tok = Plugins::Music247e::Token->new($access);
-			$self->{token} = $tok;
-			$finish->(0, $tok);
-		},
-		sub {
-			my ($err) = @_;
-			$finish->(1, $err);
-		},
-	);
+	my $ok = eval {
+		$self->_fetch_token(
+			sub {
+				my ($access) = @_;
+				my $tok = Plugins::Music247e::Token->new($access);
+				$self->{token} = $tok;
+				$finish->(0, $tok);
+			},
+			sub {
+				my ($err) = @_;
+				$finish->(1, $err);
+			},
+		);
+		1;
+	};
+	if (!$ok && $self->{waiters}) {
+		$finish->(1, 'Login failed: internal error');
+	}
 }
 
 sub _set_refresh_token {
@@ -75,6 +81,7 @@ sub _set_refresh_token {
 sub _urlenc {
 	my ($t) = @_;
 	$t = '' unless defined $t;
+	utf8::encode($t);
 	$t =~ s/([^A-Za-z0-9_.~-])/sprintf('%%%02X', ord $1)/ge;
 	return $t;
 }

@@ -14,7 +14,8 @@ A Lyrion Music Server (LMS) plugin that lets you search, browse and stream **You
 3. Apply, tick **YouSee & Telmore Musik**, apply again and restart LMS.
 
 ## Accounts
-Open **Settings → Plugins → YouSee & Telmore Musik** (Advanced settings).
+Open **Settings → Plugins**, find *YouSee & Telmore Musik* and click its **Settings** link (also reachable via the plugin dropdown under Settings → Advanced).
+- Account passwords are stored in plain text in the LMS prefs file (normal for LMS plugins).
 - You can add several accounts. For each: service (YouSee or Telmore), username, password and quality (320 or 192 kbps).
 - Use the "add" row and press Save; the plugin test-logs in and shows the status next to the account.
 - With more than one account, each player chooses its account via **Select account** in the plugin menu.

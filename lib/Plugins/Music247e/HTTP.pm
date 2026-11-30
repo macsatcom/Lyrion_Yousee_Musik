@@ -47,6 +47,7 @@ sub _forget_cookies {
 sub request {
 	my ($self, $req, $cb) = @_;
 	my $method = uc($req->{method} || 'GET');
+	die "Unsupported HTTP method $method\n" unless $method eq 'GET' || $method eq 'POST';
 	my $url    = $req->{url};
 	_forget_cookies($url);
 
@@ -74,7 +75,6 @@ sub request {
 
 	my @args = ($url, %{ $req->{headers} || {} });
 	push @args, $req->{body} if defined $req->{body};
-	die "Unsupported HTTP method $method\n" unless $method eq 'GET' || $method eq 'POST';
 	$method eq 'GET' ? $http->get(@args) : $http->post(@args);
 	return;
 }
