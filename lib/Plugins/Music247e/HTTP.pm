@@ -61,10 +61,9 @@ sub request {
 			_forget_cookies($url);
 			if ($res && $res->code) {
 				# non-2xx status, or a redirect we were asked not to follow
-				my $body = eval { $res->decoded_content } // $res->content // '';
-				return $cb->({ code => $res->code, headers => _headers($res->headers), body => $body });
+				return $cb->({ code => $res->code, headers => _headers($res->headers), body => $res->content // '' });
 			}
-			$log->warn("HTTP $method failed: " . ($error // 'unknown error'));
+			$log->warn("HTTP $method failed: " . (($error // "unknown error") =~ s{\?\S*}{}gr));
 			$cb->({ code => 599, headers => {}, body => $error // '' });
 		},
 		{
@@ -75,9 +74,8 @@ sub request {
 
 	my @args = ($url, %{ $req->{headers} || {} });
 	push @args, $req->{body} if defined $req->{body};
-	if    ($method eq 'GET')  { $http->get(@args) }
-	elsif ($method eq 'POST') { $http->post(@args) }
-	else                      { $http->_createHTTPRequest($method => @args) }
+	die "Unsupported HTTP method $method\n" unless $method eq 'GET' || $method eq 'POST';
+	$method eq 'GET' ? $http->get(@args) : $http->post(@args);
 	return;
 }
 

@@ -48,6 +48,10 @@ sub handler {
 			$f{service}  = $params->{"service_$id"} if defined $params->{"service_$id"};
 			$f{username} = _trim($params->{"username_$id"}) if defined $params->{"username_$id"};
 			$f{quality}  = $params->{"quality_$id"} if defined $params->{"quality_$id"};
+			if (defined $f{quality} && $f{quality} !~ /^(?:320|192)$/) {
+				$STATUS{$id} = 'Invalid account: invalid quality';
+				next;
+			}
 			my $pw = $params->{"password_$id"};
 			$f{password} = $pw if defined $pw && length $pw;
 			my $changed = grep { ($f{$_} // '') ne ($acc->{$_} // '') } keys %f;
@@ -57,13 +61,17 @@ sub handler {
 		}
 
 		my $user = _trim($params->{new_username});
-		if (length $user) {
+		my $q = $params->{new_quality} || 320;
+		if (length $user && $q !~ /^(?:320|192)$/) {
+			$params->{warning} = 'Invalid account: invalid quality';
+		}
+		elsif (length $user) {
 			my $id = eval {
 				$accounts->add({
 					service  => $params->{new_service} || 'yousee',
 					username => $user,
 					password => $params->{new_password} // '',
-					quality  => $params->{new_quality} || 320,
+					quality  => $q,
 				});
 			};
 			if ($id) { push @test, $id }
