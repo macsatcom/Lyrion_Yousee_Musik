@@ -1,0 +1,5 @@
+secrets.txt
+docs/superpowers/
+.superpowers/
+build/
+*.zip
