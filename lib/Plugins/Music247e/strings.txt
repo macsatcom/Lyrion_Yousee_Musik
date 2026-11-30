@@ -1,6 +1,6 @@
 PLUGIN_MUSIC247E
-	EN	YouSee & Telmore Musik
-	DA	YouSee & Telmore Musik
+	EN	YouSee/Telmore Musik
+	DA	YouSee/Telmore Musik
 
 PLUGIN_MUSIC247E_DESC
 	EN	Stream music from YouSee Musik and Telmore Musik subscriptions.
