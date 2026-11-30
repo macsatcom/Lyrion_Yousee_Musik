@@ -1,0 +1,38 @@
+# YouSee & Telmore Musik for Lyrion Music Server
+
+A Lyrion Music Server (LMS) plugin that lets you search, browse and stream **YouSee Musik** and **Telmore Musik** (both powered by 24/7 Entertainment, "247e") on your Squeezebox-compatible players.
+
+> **Unofficial — not affiliated with YouSee, Telmore or 24/7 Entertainment.** You need your own valid subscription.
+
+## Prerequisites
+- Lyrion Music Server 8.0 or newer. Nothing else: no extra plugins, no ffmpeg, no binaries.
+
+## Install
+1. In LMS go to **Settings → Plugins**.
+2. Under **Additional repositories** add:
+   `https://raw.githubusercontent.com/macsatcom/Lyrion_Yousee_Musik/main/repo.xml`
+3. Apply, tick **YouSee & Telmore Musik**, apply again and restart LMS.
+
+## Accounts
+Open **Settings → Plugins → YouSee & Telmore Musik** (Advanced settings).
+- You can add several accounts. For each: service (YouSee or Telmore), username, password and quality (320 or 192 kbps).
+- Use the "add" row and press Save; the plugin test-logs in and shows the status next to the account.
+- With more than one account, each player chooses its account via **Select account** in the plugin menu.
+- **Telmore is experimental.**
+
+## Troubleshooting
+- Login errors are shown as the account status in the settings page.
+- Enable debug logging for category `plugin.music247e` (Settings → Advanced → Logging). Passwords, tokens and signed URLs are never logged.
+- Running LMS in Docker: the player fetches audio from LMS, so it must be able to reach LMS on port 9000 (and 3483 for the player protocol).
+- Login works by scraping the providers' web pages, so it can break if they change them.
+
+## Dansk resumé
+Plugin til Lyrion Music Server, der giver adgang til YouSee Musik og Telmore Musik: søg, gennemse og afspil. Uofficielt og ikke tilknyttet YouSee, Telmore eller 24/7 Entertainment. Kræver LMS 8.0 eller nyere. Tilføj repo-URL'en ovenfor under Indstillinger → Plugins → Yderligere repositories, og tilføj dine konti under plugin'ets indstillinger. Telmore er eksperimentel.
+
+## Development
+- Tests (no LMS needed): `prove -Ilib -It/lib t`
+- Compile check inside the LMS Docker image: `docker run --rm -v $PWD/lib/Plugins/Music247e:/plug/Plugins/Music247e:ro -v $PWD/tools:/chk:ro --entrypoint sh lmscommunity/lyrionmusicserver:stable /chk/lms-compile-check.sh`
+- Package: `scripts/build.sh <version>` (runs tests, writes `build/Music247e-<version>.zip`, prints SHA1, updates `repo.xml`).
+
+## License
+GPL-2.0, see `LICENSE`.
