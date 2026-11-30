@@ -57,7 +57,6 @@ sub run {
 	my ($self, $accounts) = @_;
 	my %res = (failed => 0, errors => []);
 	my $n = scalar @$accounts;
-	my $cleared;
 
 	for my $acc (@$accounts) {
 		my $id = $acc->{id};
@@ -72,7 +71,6 @@ sub run {
 			}
 			unless ($self->{ignore_playlists}) {
 				my $pls = _paginate($api, 'FAV_PLAYLISTS', {}, [qw(me playlists combinedPlaylists)]);
-				$self->{clear_playlists}->() unless $cleared++;
 				$self->_playlists($api, $acc, $label, $pls, \$partial);
 			}
 			die "some items failed\n" if $partial;
@@ -126,6 +124,7 @@ sub _playlists {
 	my ($self, $api, $acc, $label, $pls, $partial) = @_;
 	$self->{progress}->(playlists => $acc->{id});
 	my $svc = Plugins::Music247e::Services::get($acc->{service});
+	my @store;
 	for my $obj (@$pls) {
 		my $pl = Plugins::Music247e::Library::playlist($acc->{service}, $acc->{id}, $obj) or next;
 		my $tracks = eval { _paginate($api, 'LIB_PLAYLIST_TRACKS', { id => "$obj->{id}" }, [qw(playlists playlist tracks)]) };
@@ -135,8 +134,12 @@ sub _playlists {
 		my @urls = map { $_->{url} } @$rows;
 		$self->{store_tracks}->($rows, $label) if @$rows;
 		$pl->{title} = "$svc->{name}: " . ($pl->{title} // '');
-		$self->{store_playlist}->($pl, \@urls);
+		push @store, [ $pl, \@urls ];
 	}
+	# a failed account keeps its previous playlists
+	die "some playlists failed\n" if $$partial;
+	$self->{clear_playlists}->($acc->{id});
+	$self->{store_playlist}->(@$_) for @store;
 }
 
 sub _skipped {
@@ -171,6 +174,18 @@ sub fetch_fingerprint {
 		}, sub { undef $next; $cb_err->(@_) });
 	};
 	$next->();
+}
+
+# Remove all imported items only when something was imported before (never on a fresh setup).
+sub should_purge {
+	my ($cached_key) = @_;
+	return defined $cached_key && length $cached_key ? 1 : 0;
+}
+
+sub removed_accounts {
+	my ($cached_key, $accounts) = @_;
+	my %now = map { $_->{id} => 1 } @$accounts;
+	return grep { length && !$now{$_} } split /,/, $cached_key // '';
 }
 
 sub accounts_key { join(',', sort map { $_->{id} } @{ $_[0] }) }

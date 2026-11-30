@@ -54,14 +54,14 @@ my %data_ok = (
 
 sub make_scan {
 	my (%o) = @_;
-	my %got = (tracks => [], artists => [], playlists => [], clear => 0, done => {}, log => []);
+	my %got = (tracks => [], artists => [], playlists => [], clear => [], done => {}, log => []);
 	my $scan = Plugins::Music247e::LibraryScan->new(
 		api_for          => $o{api_for},
 		ignore_playlists => $o{ignore_playlists},
 		playlists_only   => $o{playlists_only},
 		store_tracks     => sub { my ($rows, $label) = @_; push @{ $got{tracks} }, [ [ map { $_->{url} } @$rows ], $label ]; delete $_->{url} for @$rows },
 		add_artist       => sub { push @{ $got{artists} }, $_[0] },
-		clear_playlists  => sub { $got{clear}++ },
+		clear_playlists  => sub { push @{ $got{clear} }, $_[0] },
 		store_playlist   => sub { push @{ $got{playlists} }, [ @_ ] },
 		done_account     => sub { $got{done}{ $_[0] } = $_[1] },
 		progress         => sub { },
@@ -97,7 +97,7 @@ is Plugins::Music247e::LibraryScan::account_label($en->[1], 2), 'Telmore Musik (
 	is $labels[0], 'Telmore Musik (telmore-1)', 'second account label';
 	is_deeply $got->{tracks}[0][0], [ 'music247e://telmore-1/1', 'music247e://telmore-1/2' ], 'album track rows of second account';
 	is $got->{artists}[0]{extid}, 'music247e:telmore:artist:9', 'artist added';
-	is $got->{clear}, 1, 'playlists cleared once';
+	is_deeply $got->{clear}, ['telmore-1'], 'only the successful account\'s playlists cleared';
 	my ($pl, $urls) = @{ $got->{playlists}[0] };
 	is $pl->{title}, 'Telmore Musik: Mix', 'playlist title prefix';
 	is $pl->{url}, 'music247e-playlist://telmore-1/P1';
@@ -113,7 +113,7 @@ is Plugins::Music247e::LibraryScan::account_label($en->[1], 2), 'Telmore Musik (
 	my ($scan, $got) = make_scan(api_for => sub { $api }, ignore_playlists => 1);
 	my $res = $scan->run([ $en->[0] ]);
 	is $res->{failed}, 0;
-	is $got->{clear}, 0, 'playlists not cleared';
+	is_deeply $got->{clear}, [], 'playlists not cleared';
 	is scalar @{ $got->{playlists} }, 0, 'no playlists';
 	ok !grep({ $_->[0] =~ /^(?!Q:).*PLAYLIST/ } @{ $api->{calls} }), 'no playlist queries';
 	is $got->{tracks}[0][1], undef, 'single account: no label';
@@ -159,6 +159,16 @@ is Plugins::Music247e::LibraryScan::account_label($en->[1], 2), 'Telmore Musik (
 	my $r;
 	Plugins::Music247e::LibraryScan::needs_update(accounts => [], api_for => sub {}, cached_accounts => undef, cached_fp => sub {}, cb => sub { $r = shift });
 	is $r, 0, 'no accounts, never scanned -> 0';
+}
+
+# cleanup decisions
+{
+	my $LS = 'Plugins::Music247e::LibraryScan';
+	ok !$LS->can('should_purge')->(undef), 'fresh setup: no purge';
+	ok !$LS->can('should_purge')->(''), 'nothing imported before: no purge';
+	ok $LS->can('should_purge')->('yousee-1'), 'last account gone: purge';
+	is_deeply [ $LS->can('removed_accounts')->('telmore-1,yousee-1', [ { id => 'yousee-1' } ]) ], ['telmore-1'], 'removed accounts';
+	is_deeply [ $LS->can('removed_accounts')->(undef, [ { id => 'yousee-1' } ]) ], [], 'no cache: none removed';
 }
 
 # SyncHTTP with an injected user agent

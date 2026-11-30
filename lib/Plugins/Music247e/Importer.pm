@@ -83,7 +83,14 @@ sub startScan { if (main::SCANNER) {
 
 	my $accounts = _enabled();
 	my $dbh = Slim::Schema->dbh;
-	my $clear = sub { $dbh->do("DELETE FROM tracks WHERE url LIKE '" . PLAYLIST_URL . "%'") };
+	my $clear = sub {
+		my ($id) = @_;
+		$dbh->do('DELETE FROM tracks WHERE url LIKE ?', undef, PLAYLIST_URL . (defined $id ? "$id/" : '') . '%');
+	};
+	my $cached = $cache->get(ACCOUNTS_KEY);
+
+	# accounts no longer importing: their tracks go via deleteRemovedTracks, playlists here
+	$clear->($_) for Plugins::Music247e::LibraryScan::removed_accounts($cached, $accounts);
 
 	if (@$accounts) {
 		$class->initOnlineTracksTable();
@@ -151,12 +158,38 @@ sub startScan { if (main::SCANNER) {
 	}
 	else {
 		$log->info('Library import: no accounts with library import enabled');
-		$clear->();
+		if (Plugins::Music247e::LibraryScan::should_purge($cached)) {
+			$clear->();
+			$class->_purgeTracks;
+		}
 	}
 
 	$cache->set(ACCOUNTS_KEY, Plugins::Music247e::LibraryScan::accounts_key($accounts), CACHE_TTL);
 	Slim::Schema->forceCommit;
 	Slim::Music::Import->endImporter($class);
+} }
+
+# deleteRemovedTracks refuses to run with an empty online_tracks table, so remove
+# everything ourselves (same helper, so orphaned albums/contributors go too).
+sub _purgeTracks { if (main::SCANNER) {
+	my $class = shift;
+	my $dbh = Slim::Schema->dbh;
+	my $sql = "SELECT DISTINCT(url) FROM tracks WHERE url LIKE '" . $class->trackUriPrefix . "%'";
+	my ($count) = $dbh->selectrow_array("SELECT COUNT(*) FROM ( $sql ) AS t1");
+	return unless $count;
+	$log->info("Library import: removing $count tracks");
+	my $changes = 0;
+	my $paths;
+	Slim::Utils::Scanner::Local->deleteTracks($dbh, \$changes, \$paths, '', {
+		name         => 'online music library tracks',
+		count        => $count,
+		progressName => 'online_library_deleted',
+		sql          => $sql,
+	}, {
+		types    => 'audio',
+		no_async => 1,
+		progress => 1,
+	});
 } }
 
 # Server process: compare the current library state with the last scan.

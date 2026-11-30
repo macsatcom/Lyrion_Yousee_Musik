@@ -18,9 +18,9 @@ use constant TIMEOUT => 30;
 sub new {
 	my ($class, %args) = @_;
 	return bless {
-		ua => $args{ua} || sub {
-			LWP::UserAgent->new(timeout => TIMEOUT, max_redirect => $_[0], cookie_jar => undef, agent => $args{agent} || 'Mozilla/5.0');
-		},
+		ua => $args{ua} || do { my %ua; sub {
+			$ua{ $_[0] } ||= LWP::UserAgent->new(timeout => TIMEOUT, max_redirect => $_[0], cookie_jar => undef, agent => $args{agent} || 'Mozilla/5.0');
+		} },
 	}, $class;
 }
 
