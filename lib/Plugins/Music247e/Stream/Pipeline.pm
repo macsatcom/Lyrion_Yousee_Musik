@@ -41,10 +41,24 @@ sub new {
 }
 
 sub error        { $_[0]{error} }
+sub closed       { $_[0]{closed} }
+
+# Stop all work: drop buffers, ignore late HTTP/timer callbacks, release references.
+sub close {
+	my ($self) = @_;
+	return if $self->{closed};
+	$self->{closed} = 1;
+	$self->{done}   = 1;
+	$self->{out}    = '';
+	$self->{segs}   = [];
+	$self->{ready}  = [];
+	delete @{$self}{qw(job http timer aes ts explicit_iv)};
+}
 sub start_offset { $_[0]{start_offset} }
 
 sub read {
 	my ($self, $max) = @_;
+	return undef if $self->{closed};
 	if (length $self->{out}) {
 		my $chunk = substr($self->{out}, 0, $max, '');
 		$self->_pump;
@@ -66,8 +80,10 @@ sub _get {
 	my ($self, $url, $cb) = @_;
 	my $tries = 0;
 	my $go; $go = sub {
+		return undef $go if $self->{closed};
 		$self->{http}->request({ method => 'GET', url => $url, headers => {}, body => undef }, sub {
 			my ($res) = @_;
+			return undef $go if $self->{closed};
 			if (($res->{code} // 0) == 200) { undef $go; $cb->($res->{body}); return }
 			if ($tries++ < 1) { $go->(); return }
 			undef $go;
@@ -114,6 +130,7 @@ sub _on_playlist {
 
 sub _pump {
 	my ($self) = @_;
+	return if $self->{closed};
 	return if $self->{done} && !$self->{job};
 	return unless $self->{state} eq 'run';
 	return if $self->{pumping};
@@ -159,7 +176,7 @@ sub _start_job {
 	}
 	if ($self->{job} && !$self->{timer_set}) {
 		$self->{timer_set} = 1;
-		$self->{timer}->(0, sub { $self->{timer_set} = 0; $self->_slice });
+		$self->{timer}->(0, sub { return if $self->{closed}; $self->{timer_set} = 0; $self->_slice });
 	}
 }
 

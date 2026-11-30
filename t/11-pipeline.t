@@ -142,4 +142,37 @@ sub drain {
 	my $p = Plugins::Music247e::Stream::Pipeline->new(http => FakeHTTP->new(routes => routes()), timer => $timer, url => "${B}media.m3u8");
 	is(drain($p, 7), $one x 4, 'tiny reads reassemble');
 }
+
+# close: drops buffers, ignores late callbacks, releases references
+{
+	@q = ();
+	my @pending;
+	my $http = bless { f => FakeHTTP->new(routes => routes()), p => \@pending }, 'DeferredHTTP';
+	package DeferredHTTP { sub request { my ($s, $req, $cb) = @_; push @{ $s->{p} }, [$req, $cb] }
+		sub flush { my ($s) = @_; while (my $x = shift @{ $s->{p} }) { $s->{f}->request(@$x) } } }
+	my $p = Plugins::Music247e::Stream::Pipeline->new(http => $http, timer => $timer, url => "${B}media.m3u8");
+	$http->flush;                       # playlist + key arrive
+	(shift @q)->() while @q && !@pending;
+	ok(@pending, 'segment request in flight');
+	$p->close;
+	ok($p->closed, 'closed flag');
+	is($p->read(100), undef, 'read after close is undef');
+	my $queued = @q;
+	$http->flush;                       # late segment response
+	ok(@q == $queued, 'late HTTP callback ignored (no decrypt scheduled)');
+	is($p->read(100), undef, 'still nothing');
+	ok(!$p->{http} && !$p->{timer} && !$p->{aes} && !length($p->{out}), 'references and buffers released');
+	$p->close;
+	pass('close is idempotent');
+}
+
+# close while a timer slice is pending
+{
+	@q = ();
+	my $p = Plugins::Music247e::Stream::Pipeline->new(http => FakeHTTP->new(routes => routes()), timer => $timer, url => "${B}media.m3u8");
+	ok(@q, 'slice timer queued');
+	$p->close;
+	(shift @q)->() while @q;
+	is($p->read(100), undef, 'timer after close does nothing');
+}
 done_testing;
