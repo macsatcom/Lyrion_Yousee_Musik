@@ -79,13 +79,13 @@ sub _api {
 
 # Fetch the playback URL (cached on the song for URL_MAX_AGE).
 sub _playback_url {
-	my ($song, $ok, $fail) = @_;
+	my ($song, $ok, $fail, $force) = @_;
 	my $url = $song->track->url;
 	my ($account_id, $track_id) = parse_url($url) or return $fail->("Invalid URL $url");
 
 	my $cached = $song->pluginData('music247e_url');
 	my $at     = $song->pluginData('music247e_url_at') || 0;
-	return $ok->($cached) if $cached && time() - $at < URL_MAX_AGE;
+	return $ok->($cached) if !$force && $cached && time() - $at < URL_MAX_AGE;
 
 	my ($api, $acc) = _api($account_id);
 	return $fail->("Unknown account $account_id") unless $api;
@@ -96,6 +96,19 @@ sub _playback_url {
 		$song->pluginData(music247e_url_at => time());
 		$ok->($pb);
 	}, $fail);
+}
+
+# Called by the Pipeline when a fetch fails mid-stream (e.g. after a long pause)
+sub _refresh_url {
+	my ($song, $code, $cb) = @_;
+	my $age = time() - ($song->pluginData('music247e_url_at') || 0);
+	my $expired = ($code && $code =~ /^(?:401|403|404|410)$/) || $age >= URL_MAX_AGE;
+	return $cb->(undef) unless $expired;
+	$log->info("Playback URL expired (HTTP " . ($code // '?') . ", age ${age}s), refreshing");
+	_playback_url($song, $cb, sub {
+		$log->error("Playback URL refresh failed: $_[0]");
+		$cb->(undef);
+	}, 1);
 }
 
 sub getNextTrack {
@@ -142,6 +155,7 @@ sub new {
 		return if ${*$self}{closed};
 		${*$self}{pipeline} = Plugins::Music247e::Stream::Pipeline->new(
 			http => $deps{http}, timer => $deps{timer}, url => $pb, start_time => $start,
+			refresh => sub { _refresh_url($song, @_) },
 		);
 	}, sub {
 		my ($err) = @_;
@@ -173,7 +187,7 @@ sub sysread {
 	if ($p) {
 		my $data = $p->read($max);
 		if (!defined $data) {
-			$log->error('Stream error: ' . $p->error) if defined $p->error;
+			$log->error('Stream error: ' . ($p->error =~ s/\?\S*//gr)) if defined $p->error;
 			return 0;
 		}
 		if (length $data) {

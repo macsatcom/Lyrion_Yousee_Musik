@@ -175,4 +175,45 @@ sub drain {
 	(shift @q)->() while @q;
 	is($p->read(100), undef, 'timer after close does nothing');
 }
+
+# playback URL expiry: segments 403 on old URL, refresh continues seamlessly
+{
+	my $B2 = 'https://cdn.example.com/y/';
+	my $r = routes();
+	$r->{"GET ${B}seg_enc_$_.bin"} = { code => 403, body => '' } for 2, 3;
+	$r->{"GET ${B2}$_"} = $r->{"GET ${B}$_"} for qw(media.m3u8 key.bin);
+	$r->{"GET ${B2}seg_enc_$_.bin"} = { code => 200, body => slurp("seg_enc_$_.bin") } for 0 .. 3;
+	my (@codes, $http);
+	my $mk = sub {
+		my ($new) = @_;
+		@q = (); @codes = ();
+		$http = FakeHTTP->new(routes => $r);
+		Plugins::Music247e::Stream::Pipeline->new(http => $http, timer => $timer, url => "${B}media.m3u8",
+			refresh => sub { push @codes, $_[0]; $_[1]->($new) });
+	};
+	my $p = $mk->("${B2}media.m3u8");
+	is(drain($p), $one x 4, 'continued after refresh: no gaps, no duplicates');
+	is($p->error, undef, 'no error after successful refresh');
+	is_deeply(\@codes, [403], 'refresh asked once with status');
+	my @segs = map { m{/(\w)/seg_enc_(\d)} ? "$1$2" : () } map { $_->{url} } @{ $http->calls };
+	is_deeply([grep { /^y/ } @segs], ['y2', 'y3'], 'only remaining segments fetched from new URL');
+
+	$p = $mk->(undef);
+	is(drain($p), $one x 2, 'refresh declined: already fetched audio drains');
+	like($p->error, qr/HTTP 403/, 'error kept');
+	unlike($p->error, qr/\?/, 'no query string in error');
+
+	$r->{"GET ${B2}seg_enc_$_.bin"} = { code => 403, body => '' } for 2, 3;
+	$p = $mk->("${B2}media.m3u8");
+	is(drain($p), $one x 2, 'second failure right after refresh ends cleanly');
+	is(scalar @codes, 1, 'only one refresh attempt per failure');
+}
+
+# error messages never contain query strings
+{
+	@q = ();
+	my $p = Plugins::Music247e::Stream::Pipeline->new(http => FakeHTTP->new(routes => {}), timer => $timer, url => "${B}media.m3u8?sig=SECRET");
+	is($p->read(1), undef, 'playlist failure');
+	unlike($p->error, qr/SECRET/, 'signed query stripped');
+}
 done_testing;

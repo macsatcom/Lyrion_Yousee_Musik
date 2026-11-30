@@ -33,6 +33,9 @@ sub new {
 		done       => 0,
 		error      => undef,
 		start_offset => undef,
+		refresh    => $a{refresh},
+		refreshing => 0,
+		refresh_used => 0,
 	}, $class;
 	$self->{slice} = 16 if $self->{slice} < 16;
 	$self->{slice} -= $self->{slice} % 16;
@@ -41,6 +44,8 @@ sub new {
 }
 
 sub error        { $_[0]{error} }
+
+sub _safe { my ($u) = @_; $u //= ''; $u =~ s/\?.*//s; $u }
 sub closed       { $_[0]{closed} }
 
 # Stop all work: drop buffers, ignore late HTTP/timer callbacks, release references.
@@ -52,7 +57,7 @@ sub close {
 	$self->{out}    = '';
 	$self->{segs}   = [];
 	$self->{ready}  = [];
-	delete @{$self}{qw(job http timer aes ts explicit_iv)};
+	delete @{$self}{qw(job http timer aes ts explicit_iv refresh)};
 }
 sub start_offset { $_[0]{start_offset} }
 
@@ -87,7 +92,7 @@ sub _get {
 			if (($res->{code} // 0) == 200) { undef $go; $cb->($res->{body}); return }
 			if ($tries++ < 1) { $go->(); return }
 			undef $go;
-			$cb->(undef, "HTTP " . ($res->{code} // '?') . " fetching $url");
+			$cb->(undef, "HTTP " . ($res->{code} // '?') . " fetching " . _safe($url), $res->{code});
 		});
 	};
 	$go->();
@@ -141,13 +146,18 @@ sub _pump {
 	while (!$self->{done}
 		&& @{ $self->{segs} }
 		&& !$self->{inflight}
+		&& !$self->{refreshing}
 		&& @{ $self->{ready} } + ($self->{job} ? 1 : 0) < PREFETCH + 0
 		&& length($self->{out}) <= PREFETCH * ($self->{seg_out} || 0)) {
 		my $seg = shift @{ $self->{segs} };
 		$self->{inflight} = 1;
 		$self->_get($seg->{url}, sub {
-			my ($body, $err) = @_;
+			my ($body, $err, $code) = @_;
 			$self->{inflight} = 0;
+			if (defined $err && $self->{refresh} && !$self->{refresh_used}) {
+				unshift @{ $self->{segs} }, $seg;
+				return $self->_refresh($seg->{seq}, $code, $err);
+			}
 			if (defined $err) {
 				# let already-fetched audio drain, then end
 				$self->{error} //= $err;
@@ -155,24 +165,70 @@ sub _pump {
 				$self->_pump;
 				return;
 			}
-			push @{ $self->{ready} }, { data => $body, seq => $seg->{seq} };
+			$self->{refresh_used} = 0;
+			push @{ $self->{ready} }, { data => $body, seq => $seg->{seq}, aes => $self->{aes}, explicit_iv => $self->{explicit_iv} };
 			$self->_pump;
 		});
 	}
 
 	$self->_start_job;
 
-	if (!$self->{done} && !@{ $self->{segs} } && !$self->{inflight} && !$self->{job} && !@{ $self->{ready} }) {
+	if (!$self->{done} && !$self->{refreshing} && !@{ $self->{segs} } && !$self->{inflight} && !$self->{job} && !@{ $self->{ready} }) {
 		$self->{done} = 1;
 	}
+}
+
+# Playback URL expired (or segment failed): ask for a fresh playlist URL once
+# and continue from media sequence $seq. Already fetched segments keep their key.
+sub _refresh {
+	my ($self, $seq, $code, $err) = @_;
+	$self->{refreshing}   = 1;
+	$self->{refresh_used} = 1;
+	my $give_up = sub {
+		my ($why) = @_;
+		return if $self->{closed};
+		$self->{refreshing} = 0;
+		$self->{error} //= $why // $err;
+		$self->{segs} = [];
+		$self->_pump;
+	};
+	$self->{refresh}->($code, sub {
+		my ($url) = @_;
+		return if $self->{closed};
+		return $give_up->() unless $url;
+		$self->_get($url, sub {
+			my ($body, $perr) = @_;
+			return $give_up->($perr) if defined $perr;
+			my $pl = eval { Plugins::Music247e::Stream::HLS::parse_media($body, $url) };
+			return $give_up->('Refreshed playlist invalid') unless $pl;
+			my @rest = grep { $_->{seq} >= $seq } @{ $pl->{segments} };
+			my $cont = sub {
+				my ($aes) = @_;
+				$self->{url} = $url;
+				$self->{aes} = $aes;
+				$self->{explicit_iv} = $pl->{iv};
+				$self->{segs} = \@rest;
+				$self->{refreshing} = 0;
+				$self->_pump;
+			};
+			return $cont->(undef) unless defined $pl->{key_uri};
+			$self->_get($pl->{key_uri}, sub {
+				my ($key, $kerr) = @_;
+				return $give_up->($kerr) if defined $kerr;
+				my $aes = eval { Plugins::Music247e::Stream::AES->new($key) };
+				return $give_up->('Bad key after refresh') unless $aes;
+				$cont->($aes);
+			});
+		});
+	});
 }
 
 sub _start_job {
 	my ($self) = @_;
 	if (!$self->{job} && @{ $self->{ready} }) {
 		my $seg = shift @{ $self->{ready} };
-		my $iv = $self->{explicit_iv} // pack(q(N4), 0, 0, 0, $seg->{seq});
-		$self->{job} = { data => $seg->{data}, pos => 0, iv => $iv, out_len => 0 };
+		my $iv = $seg->{explicit_iv} // pack(q(N4), 0, 0, 0, $seg->{seq});
+		$self->{job} = { data => $seg->{data}, pos => 0, iv => $iv, out_len => 0, aes => $seg->{aes} };
 	}
 	if ($self->{job} && !$self->{timer_set}) {
 		$self->{timer_set} = 1;
@@ -190,9 +246,9 @@ sub _slice {
 	my $final = $job->{pos} >= length $job->{data};
 
 	my $plain;
-	if ($self->{aes}) {
+	if ($job->{aes}) {
 		if ($n % 16 || !$n) { return $self->_fail("Segment length not a multiple of 16") }
-		$plain = $self->{aes}->decrypt_cbc($job->{iv}, $chunk);
+		$plain = $job->{aes}->decrypt_cbc($job->{iv}, $chunk);
 		$job->{iv} = substr($chunk, -16);
 		if ($final) {
 			$plain = eval { Plugins::Music247e::Stream::AES::strip_pkcs7($plain) };
