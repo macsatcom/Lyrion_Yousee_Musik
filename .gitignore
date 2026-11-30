@@ -3,3 +3,4 @@ docs/superpowers/
 .superpowers/
 build/
 *.zip
+spike/out.aac
