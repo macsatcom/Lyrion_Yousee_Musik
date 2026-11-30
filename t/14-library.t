@@ -50,4 +50,11 @@ is $f1, Plugins::Music247e::Library::fingerprint({ n => 2, albums => [3,1,2] }),
 isnt $f1, Plugins::Music247e::Library::fingerprint({ albums => [1,2,4], n => 2 }), 'differs';
 
 like Plugins::Music247e::Queries::LIB_PLAYLIST_TRACKS, qr/album \{\s+id\s+title\s+cover\(size: \$imageSize\)\s+releaseDate\s+type/;
+{
+	my $da = { id => 'D1', title => "\x{e6}\x{f8}\x{e5} album", artist => { id => 5, title => 'Art' } };
+	my $dr = Plugins::Music247e::Library::album_tracks('yousee', 'yousee-1', $da,
+		[ { id => 77, title => "S\x{f8}ren \x{e6}bler \x{e5}", duration => 100, trackNumber => 1, artist => { id => 5, title => 'Art' } } ]);
+	is $dr->[0]{TITLE}, "S\x{f8}ren \x{e6}bler \x{e5}", 'danish title unchanged';
+	is $dr->[0]{ALBUM}, "\x{e6}\x{f8}\x{e5} album", 'danish album unchanged';
+}
 done_testing;

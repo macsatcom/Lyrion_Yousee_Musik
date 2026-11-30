@@ -11,6 +11,7 @@ use Slim::Utils::Log;
 use Slim::Utils::Prefs;
 use Slim::Utils::Strings qw(cstring);
 use Slim::Utils::Timers;
+use Slim::Utils::Versions;
 
 use Plugins::Music247e::Accounts;
 use Plugins::Music247e::HTTP;

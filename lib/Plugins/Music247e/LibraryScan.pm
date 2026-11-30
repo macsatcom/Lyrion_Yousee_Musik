@@ -84,16 +84,25 @@ sub run {
 		$err =~ s/\s+$//;
 		$res{failed}++;
 		push @{ $res{errors} }, "$id: $err";
-		$self->{log}->(error => "Library import for $id failed: $err");
+		$self->{log}->(error => "Library import for $id failed: " . _clean($err));
 	}
 	return \%res;
+}
+
+sub _clean {
+	my ($e) = @_;
+	$e = '' unless defined $e;
+	($e) = split /\r?\n/, $e, 2;
+	$e = '' unless defined $e;
+	$e =~ s/\?\S*//g;
+	return length $e > 200 ? substr($e, 0, 200) : $e;
 }
 
 sub _item_error {
 	my ($self, $partial, $what, $err) = @_;
 	$err =~ s/\s+$//;
 	$$partial++;
-	$self->{log}->(error => "Library import: $what failed: $err");
+	$self->{log}->(error => "Library import: $what failed: " . _clean($err));
 }
 
 sub _albums {

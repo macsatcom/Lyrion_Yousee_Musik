@@ -19,6 +19,7 @@ use Slim::Utils::Cache;
 use Slim::Utils::Log;
 use Slim::Utils::Prefs;
 use Slim::Utils::Strings qw(string);
+use Slim::Utils::Versions;
 
 use Plugins::Music247e::LibraryScan;
 use Plugins::Music247e::Services;

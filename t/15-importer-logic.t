@@ -107,6 +107,17 @@ is Plugins::Music247e::LibraryScan::account_label($en->[1], 2), 'Telmore Musik (
 	ok scalar(grep { $_->[0] eq 'error' } @{ $got->{log} }), 'failure logged as error';
 }
 
+# logged errors are sanitized
+{
+	my %apis = ('yousee-1' => FakeAPI->new(fail => "boom https://x/y?sig=SECRET\nsecond line", data => {}));
+	my ($scan, $got) = make_scan(api_for => sub { $apis{ $_[0]{id} } });
+	$scan->run([ $en->[0] ]);
+	my $logged = join "\n", map { $_->[1] } @{ $got->{log} };
+	ok length $logged, 'something logged';
+	unlike $logged, qr/SECRET/, 'no signed url query in log';
+	unlike $logged, qr/second line/, 'only first line logged';
+}
+
 # ignorePlaylists
 {
 	my $api = FakeAPI->new(data => \%data_ok);
