@@ -1,0 +1,14 @@
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:4
+#EXT-X-MEDIA-SEQUENCE:0
+#EXT-X-KEY:METHOD=AES-128,URI="key.bin"
+#EXTINF:4.0,
+seg_enc_0.bin
+#EXTINF:4.0,
+seg_enc_1.bin
+#EXTINF:4.0,
+seg_enc_2.bin
+#EXTINF:3.5,
+seg_enc_3.bin
+#EXT-X-ENDLIST
