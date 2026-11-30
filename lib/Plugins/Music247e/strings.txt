@@ -1,0 +1,11 @@
+PLUGIN_MUSIC247E
+	EN	YouSee & Telmore Musik
+	DA	YouSee & Telmore Musik
+
+PLUGIN_MUSIC247E_DESC
+	EN	Stream music from YouSee Musik and Telmore Musik subscriptions.
+	DA	Stream musik fra dine YouSee Musik- og Telmore Musik-abonnementer.
+
+PLUGIN_MUSIC247E_UNOFFICIAL
+	EN	Unofficial — not affiliated with YouSee, Telmore or 24/7 Entertainment
+	DA	Uofficiel — ikke tilknyttet YouSee, Telmore eller 24/7 Entertainment

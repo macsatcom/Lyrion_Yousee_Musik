@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<extensions>
+	<plugins>
+		<plugin name="PLUGIN_MUSIC247E" version="0.1.0" minVersion="8.0" maxVersion="*" module="Plugins::Music247e::Plugin" optionsURL="plugins/Music247e/settings/basic.html"/>
+	</plugins>
+</extensions>
